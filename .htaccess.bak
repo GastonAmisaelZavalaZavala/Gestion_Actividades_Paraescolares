@@ -1,0 +1,25 @@
+RewriteEngine On
+
+# 1️⃣ Detectar parámetros (como ?id=1) y redirigir al index.php
+RewriteCond %{QUERY_STRING} !^$
+RewriteRule ^ index.php [R=302,L]
+
+# 2️⃣ Permitir solo algunos PHP específicos
+<FilesMatch "^(index|perfil|inicio|perfil_maestro|perfil_admin)\.php$">
+    Require all granted
+</FilesMatch>
+
+# 3️⃣ Bloquear el resto de los PHP
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
+# 4️⃣ Redirigir cualquier ruta inexistente al index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+# 5️⃣ Proteger este archivo
+<Files ".htaccess">
+    Require all denied
+</Files>
